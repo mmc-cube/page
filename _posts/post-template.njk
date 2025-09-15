@@ -1,0 +1,12 @@
+---
+layout: post
+title: "{{ title }}"
+date: "{{ date }}"
+excerpt: "{{ excerpt }}"
+tags: {{ tags | dump | safe }}
+author: "{{ author }}"
+{% if category %}category: "{{ category }}"{% endif %}
+{% if featured %}featured: true{% endif %}
+---
+
+{{ content | safe }}
