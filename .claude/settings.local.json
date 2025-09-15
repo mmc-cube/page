@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "Bash(mkdir:*)",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx:*)",
+      "Bash(npm run test:system:*)",
+      "Bash(git add:*)"
     ],
     "deny": [],
     "ask": []

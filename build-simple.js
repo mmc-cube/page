@@ -91,14 +91,14 @@ class SimpleBlogBuilder {
         let value = match[2].trim();
 
         // 处理数组
-        if (value.startsWith('[') && value.endsWith(']')) {
+        if (typeof value === 'string' && value.startsWith('[') && value.endsWith(']')) {
           value = value.slice(1, -1).split(',').map(item =>
             item.trim().replace(/^["']|["']$/g, '')
           );
         }
 
         // 处理字符串
-        if (value.startsWith('"') && value.endsWith('"')) {
+        if (typeof value === 'string' && value.startsWith('"') && value.endsWith('"')) {
           value = value.slice(1, -1);
         }
 

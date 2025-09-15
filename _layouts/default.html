@@ -3,220 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title | default: site.title }}{% if title %} - {{ site.title }}{% endif %}</title>
-
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="{{ excerpt | default: site.description }}">
-    <meta name="keywords" content="{{ tags | join: ', ' | default: 'blog, github-pages' }}">
-    <meta name="author" content="{{ author | default: site.author.name }}">
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="{{ title | default: site.title }}">
-    <meta property="og:description" content="{{ excerpt | default: site.description }}">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-    <meta property="og:image" content="{{ site.url }}/assets/images/og-image.jpg">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ title | default: site.title }}">
-    <meta name="twitter:description" content="{{ excerpt | default: site.description }}">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
-
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="/assets/css/main.css{% if site.theme.darkMode %}?v={{ site.theme.darkMode }}{% endif %}">
-
-    <!-- RSS Feed -->
-    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/rss.xml">
-
-    <!-- Site Verification (optional) -->
-    {% if site.features.analytics %}
-    <meta name="google-site-verification" content="your-verification-code">
-    {% endif %}
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/assets/css/main.css">
 </head>
-<body class="theme-{% if site.theme.darkMode %}dark{% else %}light{% endif %}">
-
-    <!-- Skip to main content for accessibility -->
-    <a href="#main-content" class="skip-link">跳转到主要内容</a>
-
-    <!-- Header -->
-    <header class="site-header">
-        <div class="container">
-            <div class="header-content">
-                <!-- Logo/Site Title -->
-                <div class="site-branding">
-                    <h1 class="site-title">
-                        <a href="/">{{ site.title }}</a>
-                    </h1>
-                    <p class="site-description">{{ site.description }}</p>
-                </div>
-
-                <!-- Navigation -->
-                <nav class="main-navigation" aria-label="主导航">
-                    <ul class="nav-menu">
-                        <li class="nav-item">
-                            <a href="/" class="nav-link {% if page.url == '/' %}active{% endif %}">首页</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="/archive/" class="nav-link">归档</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="/tags/" class="nav-link">标签</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="/about/" class="nav-link">关于</a>
-                        </li>
-                    </ul>
-                </nav>
-
-                <!-- Theme Toggle & Search -->
-                <div class="header-actions">
-                    {% if site.features.search %}
-                    <button class="search-toggle" aria-label="搜索" onclick="toggleSearch()">
-                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <path d="m21 21-4.35-4.35"></path>
-                        </svg>
-                    </button>
-                    {% endif %}
-
-                    <button class="theme-toggle" aria-label="切换主题" onclick="toggleTheme()">
-                        <svg class="icon sun" viewBox="0 0 24 24" fill="currentColor">
-                            <circle cx="12" cy="12" r="5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="3"></line>
-                            <line x1="12" y1="21" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="3" y2="12"></line>
-                            <line x1="21" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                        </svg>
-                        <svg class="icon moon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
-                    </button>
-
-                    <!-- Mobile Menu Toggle -->
-                    <button class="mobile-menu-toggle" aria-label="菜单" onclick="toggleMobileMenu()">
-                        <span class="hamburger"></span>
-                        <span class="hamburger"></span>
-                        <span class="hamburger"></span>
-                    </button>
-                </div>
-            </div>
-        </div>
+<body>
+    <header>
+        <h1><a href="/">{{ site.title }}</a></h1>
+        <nav>
+            <a href="/">首页</a>
+            <a href="/about">关于</a>
+        </nav>
     </header>
 
-    <!-- Search Overlay -->
-    {% if site.features.search %}
-    <div class="search-overlay" id="searchOverlay">
-        <div class="search-container">
-            <div class="search-header">
-                <input type="text"
-                       id="searchInput"
-                       class="search-input"
-                       placeholder="搜索文章、标签..."
-                       autocomplete="off"
-                       onkeyup="handleSearch(event)">
-                <button class="search-close" onclick="toggleSearch()" aria-label="关闭搜索">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <div class="search-results" id="searchResults"></div>
-        </div>
-    </div>
-    {% endif %}
-
-    <!-- Main Content -->
-    <main id="main-content" class="site-main">
-        <div class="container">
-            {{ content }}
-        </div>
+    <main>
+        {{ content }}
     </main>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>关于本站</h3>
-                    <p>{{ site.description }}</p>
-                    <div class="social-links">
-                        {% if site.social.github %}
-                        <a href="{{ site.social.github }}" aria-label="GitHub" target="_blank" rel="noopener">
-                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                            </svg>
-                        </a>
-                        {% endif %}
-                        {% if site.social.twitter %}
-                        <a href="{{ site.social.twitter }}" aria-label="Twitter" target="_blank" rel="noopener">
-                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-                            </svg>
-                        </a>
-                        {% endif %}
-                        <a href="/rss.xml" aria-label="RSS订阅">
-                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M4 2.5c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 7c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 7c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
-                                <path d="M12 2.5c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 7c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 7c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
-                                <path d="M20 2.5c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 7c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 7c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="footer-section">
-                    <h3>快速链接</h3>
-                    <ul class="footer-links">
-                        <li><a href="/">首页</a></li>
-                        <li><a href="/archive/">文章归档</a></li>
-                        <li><a href="/tags/">标签云</a></li>
-                        <li><a href="/about/">关于我</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-section">
-                    <h3>最近文章</h3>
-                    <ul class="recent-posts">
-                        {% for post in collections.posts | slice: 0, 5 %}
-                        <li>
-                            <a href="{{ post.url }}">{{ post.data.title }}</a>
-                            <small>{{ post.data.date | dateDisplay }}</small>
-                        </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; {{ "now" | date: "%Y" }} {{ site.title }}. All rights reserved.</p>
-                <p>Powered by <a href="https://www.11ty.dev/" target="_blank" rel="noopener">Eleventy</a> & GitHub Pages</p>
-            </div>
-        </div>
+    <footer>
+        <p>&copy; 2024 {{ site.author.name }}</p>
     </footer>
-
-    <!-- Scripts -->
-    <script src="/assets/js/main.js"></script>
-    {% if site.features.search %}
-    <script src="/assets/js/search.js"></script>
-    {% endif %}
-
-    <!-- Analytics (optional) -->
-    {% if site.features.analytics %}
-    <script async defer data-website-id="your-analytics-id" src="https://analytics.example.com/script.js"></script>
-    {% endif %}
 </body>
 </html>
