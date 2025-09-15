@@ -140,10 +140,24 @@ jobs:
     steps:
     - name: Send notification
       run: |
+        echo "=== 部署状态通知 ==="
+        echo "部署状态: ${{ needs.deploy.result }}"
+        echo "性能测试状态: ${{ needs.performance-test.result }}"
+
         if [ "${{ needs.deploy.result }}" = "success" ]; then
           echo "✅ 博客部署成功！"
-          echo "🔗 https://${{ github.repository_owner }}.github.io"
+          echo "🔗 访问地址: https://${{ github.repository_owner }}.github.io"
         else
-          echo "❌ 部署失败"
-          exit 1
+          echo "❌ 部署失败或被跳过"
+          echo "部署状态: ${{ needs.deploy.result }}"
         fi
+
+        if [ "${{ needs.performance-test.result }}" = "success" ]; then
+          echo "✅ 性能测试通过"
+        else
+          echo "⚠️ 性能测试失败或被跳过"
+          echo "性能测试状态: ${{ needs.performance-test.result }}"
+        fi
+
+        echo "========================"
+      continue-on-error: true

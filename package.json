@@ -1,0 +1,48 @@
+{
+  "name": "github-pages-blog",
+  "version": "1.0.0",
+  "description": "基于GitHub Pages的静态博客系统",
+  "main": "build/build.js",
+  "scripts": {
+    "build": "node build/build.js",
+    "build:simple": "node build-simple.js",
+    "dev": "npx @11ty/eleventy --serve",
+    "test": "jest",
+    "test:system": "node test-system.js",
+    "clean": "rimraf dist",
+    "start": "npm run dev"
+  },
+  "keywords": [
+    "blog",
+    "github-pages",
+    "eleventy",
+    "static-site",
+    "markdown"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@11ty/eleventy": "^2.0.1",
+    "markdown-it": "^13.0.1",
+    "markdown-it-anchor": "^8.6.7",
+    "markdown-it-toc-done-right": "^4.2.0",
+    "moment": "^2.29.4"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-node": "^29.7.0",
+    "rimraf": "^5.0.5",
+    "supertest": "^6.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/blog.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/blog/issues"
+  },
+  "homepage": "https://yourusername.github.io"
+}
