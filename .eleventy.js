@@ -4,13 +4,6 @@
  */
 const path = require('path');
 const moment = require('moment');
-const lunr = require('lunr');
-const BuildCache = require('./build/utils/cache');
-const AssetOptimizer = require('./build/optimizer/asset-optimizer');
-
-// 初始化缓存
-const cache = new BuildCache();
-const assetOptimizer = new AssetOptimizer();
 
 module.exports = function(eleventyConfig) {
 
